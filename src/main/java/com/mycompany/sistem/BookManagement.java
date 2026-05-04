@@ -99,6 +99,9 @@ public class BookManagement {
                 if (harga < 0 || tahunTerbit < 0 || rating < 0) {
                     throw new Exception("Error, Inputan harga, Tahun Terbit atau Rating tidak bisa negatif");
                 }
+                if (judul.trim().isEmpty() || penulis.trim().isEmpty()) {
+                    throw new Exception("Error, Judul dan Penulis tidak boleh kosong");
+                }
                 books.add(new Pendidikan(IDBuku, judul, bidang, penulis, penerbit, harga, tahunTerbit, rating));
                 menu.headerFooter();
                 System.out.println("Buku berhasil ditambahkan");
@@ -130,6 +133,9 @@ public class BookManagement {
                 if (harga < 0 || tahunTerbit < 0 || rating < 0) {
                     throw new Exception("Error, Inputan harga, Tahun Terbit atau Rating tidak bisa negatif");
                 }
+                if (judul.trim().isEmpty() || penulis.trim().isEmpty()) {
+                    throw new Exception("Error, Judul dan Penulis tidak boleh kosong");
+                }
                 books.add(new Sejarah(IDBuku, judul, periodeSejarah, lokasiSejarah, penulis, penerbit, harga, tahunTerbit, rating));
                 menu.headerFooter();
                 System.out.println("Buku berhasil ditambahkan");
@@ -159,13 +165,16 @@ public class BookManagement {
                 if (harga < 0 || tahunTerbit < 0 || rating < 0) {
                     throw new Exception("Error, Inputan harga, Tahun Terbit atau Rating tidak bisa negatif");
                 }
+                if (judul.trim().isEmpty() || penulis.trim().isEmpty()) {
+                    throw new Exception("Error, Judul dan Penulis tidak boleh kosong");
+                }
                 books.add(new Novel(IDBuku, judul, genre, penulis, penerbit, harga, tahunTerbit, rating));
                 menu.headerFooter();
                 System.out.println("Buku berhasil ditambahkan");
                 break;
             case 4:
                 menu.headerFooter();
-                System.out.println("Tambah Buku Novel");
+                System.out.println("Tambah Buku Komik");
                 System.out.print("ID Buku : ");
                 IDBuku = S.nextLine();
                 System.out.print("Judul Buku : ");
@@ -188,13 +197,16 @@ public class BookManagement {
                 if (harga < 0 || tahunTerbit < 0 || rating < 0) {
                     throw new Exception("Error, Inputan harga, Tahun Terbit atau Rating tidak bisa negatif");
                 }
+                if (judul.trim().isEmpty() || penulis.trim().isEmpty()) {
+                    throw new Exception("Error, Judul dan Penulis tidak boleh kosong");
+                }
                 books.add(new Komik(IDBuku, judul, genre, penulis, penerbit, harga, tahunTerbit, rating));
                 menu.headerFooter();
                 System.out.println("Buku berhasil ditambahkan");
                 break;
             case 5:
                 menu.headerFooter();
-                System.out.println("Tambah Buku Novel");
+                System.out.println("Tambah Buku Majalah");
                 System.out.print("ID Buku : ");
                 IDBuku = S.nextLine();
                 System.out.print("Judul Buku : ");
@@ -216,6 +228,9 @@ public class BookManagement {
                 S.nextLine();
                 if (harga < 0 || tahunTerbit < 0 || rating < 0) {
                     throw new Exception("Error, Inputan harga, Tahun Terbit atau Rating tidak bisa negatif");
+                }
+                if (judul.trim().isEmpty() || penulis.trim().isEmpty()) {
+                    throw new Exception("Error, Judul dan Penulis tidak boleh kosong");
                 }
                 books.add(new Majalah(IDBuku, judul, jenisMajalah, penulis, penerbit, harga, tahunTerbit, rating));
                 menu.headerFooter();
@@ -269,11 +284,17 @@ public class BookManagement {
                     case 1:
                         System.out.print("Judul Buku Baru : ");
                         judul = S.nextLine();
+                        if (judul.trim().isEmpty()) {
+                            throw new Exception("Error, Judul tidak boleh kosong");
+                        }
                         books.get(i).setJudulBuku(judul);
                         break;
                     case 2:
                         System.out.print("Penulis Buku Baru : ");
                         penulis = S.nextLine();
+                        if (penulis.trim().isEmpty()) {
+                            throw new Exception("Error, Penulis tidak boleh kosong");
+                        }
                         books.get(i).setNamaPenulis(penulis);
                         break;
                     case 3:
